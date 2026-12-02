@@ -1,11 +1,165 @@
-<!DOCTYPE html>
+
+<!doctype html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <title>FitEvolution</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071326">
+<link rel="manifest" href="./manifest.webmanifest">
+<title>FitEvolution v5.13.3</title>
+<style>
+:root {
+  font-family: system-ui,-apple-system,Arial,sans-serif;
+  background: #071326;
+  color: #eaf4ff;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0 auto;
+  max-width: 680px;
+  padding: 20px 16px 105px;
+}
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+h1 {
+  font-size: 26px;
+  color: #55d7ff;
+  margin: 8px 0;
+}
+h2 { font-size: 21px; }
+h3 { font-size: 18px; }
+.muted,small { color: #a9bfd2; }
+.card {
+  background: #10243e;
+  border: 1px solid #2b4d68;
+  border-radius: 18px;
+  padding: 18px;
+  margin: 14px 0;
+}
+.pill {
+  display: inline-block;
+  background: #19415b;
+  padding: 8px 12px;
+  border-radius: 25px;
+  white-space: nowrap;
+}
+.accent { color: #55d7ff; }
+.good { color: #65e2ad; }
+.warning { color: #ffd18c; }
+button,select,input {
+  font: inherit;
+  border-radius: 11px;
+  border: 0;
+  padding: 12px;
+  color: white;
+}
+button {
+  background: #167fc8;
+  cursor: pointer;
+  min-height: 44px;
+}
+button:disabled { opacity: .45; }
+button.secondary { background: #2b506d; }
+button.goodbtn { background: #087f70; }
+button.ghost {
+  background: transparent;
+  border: 1px solid #3e6582;
+}
+select,input {
+  background: #1b3b56;
+  border: 1px solid #365a78;
+  width: 100%;
+  margin: 7px 0 14px;
+}
+label {
+  display: block;
+  font-size: 14px;
+  color: #c9dfef;
+  margin-top: 8px;
+}
+.nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: #08172b;
+  border-top: 1px solid #31506a;
+  display: flex;
+  justify-content: space-around;
+  z-index: 10;
+  padding-bottom: env(safe-area-inset-bottom,0px);
+}
+.nav button {
+  background: transparent;
+  flex: 1;
+  min-width: 0;
+  padding: 14px 0;
+  font-size: clamp(9px,2.6vw,12px);
+  border-radius: 0;
+}
+.nav button.active {
+  color: #64dcff;
+  border-top: 3px solid #64dcff;
+}
+.progress {
+  height: 10px;
+  background: #29435e;
+  border-radius: 12px;
+  overflow: hidden;
+}
+.bar {
+  height: 100%;
+  background: #34d399;
+}
+.controls {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.controls > * {
+  flex: 1;
+  min-width: 0;
+}
+.counter {
+  text-align: center;
+  color: #55d7ff;
+  font-weight: 800;
+  font-size: 30px;
+}
+.divider {
+  border-top: 1px solid #31506a;
+  margin: 15px 0;
+}
+.exercise {
+  padding: 12px 0;
+  border-bottom: 1px solid #31506a;
+}
+.row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+.tiny { font-size: 12px; }
+.tag {
+  border: 1px solid #3a5b76;
+  padding: 5px 9px;
+  border-radius: 20px;
+  font-size: 12px;
+}
+</style>
 </head>
 <body>
-  <h1>FitEvolution</h1>
-  <p>Preparando la recuperación de la aplicación.</p>
-</body>
-</html>
+<header>
+  <div>
+    <small>ENTRENA · EVOLUCIONA · SUPÉRATE</small>
+    <h1>⚡ FitEvolution <span class="tiny">v5.13.3</span></h1>
+  </div>
+  <span class="pill" id="level">Nivel 1</span>
+</header>
+<main id="content"></main>
+<nav class="nav" id="nav" aria-label="Navegación principal"></nav>
