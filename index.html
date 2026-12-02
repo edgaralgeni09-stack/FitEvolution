@@ -10,7 +10,12 @@
 
 /* v5.12: resumen longitudinal compacto */
 .fe-insight{margin-top:16px}.fe-insight summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:750;font-size:18px}.fe-insight summary::-webkit-details-marker{display:none}.fe-insight summary:after{content:'⌄';color:#6edcff;font-size:25px}.fe-insight[open] summary:after{content:'⌃'}.fe-insight .fe-body{padding-top:15px}.fe-bars{display:flex;align-items:flex-end;gap:7px;height:116px;margin:16px 0 8px;border-bottom:1px solid #35516b}.fe-barcol{flex:1;min-width:0;text-align:center;display:flex;flex-direction:column;justify-content:flex-end;height:100%;gap:5px}.fe-bar{background:linear-gradient(180deg,#64d9ff,#1b78b9);border-radius:6px 6px 0 0;min-height:3px}.fe-barcol small{font-size:10px;color:#a7bfd1}.fe-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.fe-kpi{padding:13px;background:#0b2036;border:1px solid #35516b;border-radius:13px}.fe-kpi strong{display:block;font-size:23px;margin:5px 0;color:#eaf7ff}.fe-kpi span{font-size:12px;color:#a7bfd1}.fe-note{font-size:12px;color:#a7bfd1;line-height:1.5}.fe-legend{font-size:12px;color:#91e3fa}
-</style></head><body><header><div><small>ENTRENA · EVOLUCIONA · SUPÉRATE</small><h1>⚡ FitEvolution <span class="tiny">v5.13.1</span></h1></div><span class="pill" id="level">Nivel 1</span></header><main id="content"></main><nav class="nav" id="nav" aria-label="Navegación principal"></nav><script>
+</style></head><body><header><div><small>ENTRENA · EVOLUCIONA · SUPÉRATE</small><h1>⚡ FitEvolution <span class="tiny">v5.13.2</span></h1></div><span class="pill" id="level">Nivel 1</span></header><main id="content"></main><nav class="nav" id="nav" aria-label="Navegación principal"></nav><script>
+
+const fePeriodStorage = {
+ getItem(key){try{return window.sessionStorage.getItem(key)}catch(e){return '0'}},
+ setItem(key,value){try{window.sessionStorage.setItem(key,String(value))}catch(e){/* optional filter */}}
+};
 const routines=[{id:'casa1',name:'Cuerpo completo',place:'Casa',minutes:20,ex:[['Sentadillas', '3 × 12','Mantén la espalda neutra y baja controladamente.'],['Flexiones apoyadas','3 × 8','Apoya las rodillas si lo necesitas.'],['Puente de glúteos','3 × 12','Eleva la cadera sin arquear la espalda.'],['Plancha','3 × 20 s','Mantén abdomen firme y respira.']]},{id:'casa2',name:'Movilidad y energía',place:'Casa',minutes:15,ex:[['Marcha en el sitio','3 × 60 s','Mantén un ritmo cómodo.'],['Sentarse y levantarse','3 × 10','Usa una silla estable.'],['Elevación de talones','3 × 15','Sujétate si necesitas equilibrio.']]},{id:'gym1',name:'Fuerza inicial',place:'Gimnasio',minutes:35,ex:[['Prensa de piernas','3 × 10','Ajusta el asiento y evita bloquear rodillas.'],['Jalón al pecho','3 × 10','Tira hacia la parte alta del pecho.'],['Press de pecho en máquina','3 × 10','Usa una carga controlable.']]},{id:'gym2',name:'Tren superior',place:'Gimnasio',minutes:30,ex:[['Remo sentado','3 × 12','Mantén el tronco estable.'],['Press de hombros en máquina','3 × 10','Evita arquear la espalda.'],['Curl con mancuernas','3 × 12','Evita balancear el cuerpo.']]}];
 const calisthenics=[
 {id:'cal-beginner',name:'Calistenia · Principiante',place:'Calistenia',calLevel:'Principiante',minutes:20,ex:[['Sentadilla al aire','3 × 10','Desciende hasta donde controles sin dolor.'],['Flexiones en pared','3 × 10','Mantén el cuerpo alineado.'],['Puente de glúteos','3 × 12','Eleva la cadera de forma controlada.'],['Plancha con rodillas','3 × 20 s','Respira con normalidad.']]},
@@ -194,7 +199,7 @@ function bindHealthApprovals(){
 }
 
 function dashboardEvolution(){
- const periodDays=Number(sessionStorage.getItem("fitevolution-evo-period")||0);
+ const periodDays=Number(fePeriodStorage.getItem("fitevolution-evo-period")||0);
  const cutoff=periodDays?new Date(Date.now()-periodDays*86400000):null;
  const periodButtons=`<div class="evo-periods" role="group" aria-label="Período del historial">${[[7,"7 días"],[30,"30 días"],[90,"90 días"],[0,"Todo"]].map(([days,label])=>`<button type="button" data-evo-period="${days}" class="${periodDays===days?"selected":""}" aria-pressed="${periodDays===days}">${label}</button>`).join("")}</div>`;
  const records=physicalEntries();
@@ -227,7 +232,7 @@ function dashboardEvolution(){
  const sessions=`<article class="evo-card"><div class="evo-card-head"><div><span class="evo-eyebrow">ACTIVIDAD</span><h3>Constancia de entrenamiento</h3></div></div><div class="evo-activity"><div><strong>${state.done.length}</strong><span>Sesiones</span></div><div><strong>${completed.length}</strong><span>Completas</span></div><div><strong>${Number(state.xp)||0}</strong><span>XP</span></div></div><p class="muted tiny">${history.length?`Seguimiento desde ${esc(String(history[0].date))} hasta ${esc(String(history.at(-1).date))}.`:'Tus sesiones aparecerán aquí cuando empieces a entrenar.'} Los XP reflejan actividad, no un indicador de salud.</p></article>`;
  return `<section class="evo-section"><div class="evo-section-head"><span class="evo-eyebrow">TU HISTORIAL · DATOS REALES</span><h2>Tu evolución en el tiempo</h2><p class="muted">Visualiza el punto de partida, tu última medición y el cambio reciente. Las gráficas se actualizan con cada nuevo registro.</p></div>${periodButtons}${weightCard}${measures}${sessions}<p class="muted tiny">Los cambios en peso y medidas no indican por sí solos mejoría o empeoramiento de salud. No se generan mediciones ficticias.</p></section>`;
 }
-function bindEvolutionPeriods(){document.querySelectorAll("[data-evo-period]").forEach(b=>b.onclick=()=>{sessionStorage.setItem("fitevolution-evo-period",b.dataset.evoPeriod);render();});}
+function bindEvolutionPeriods(){document.querySelectorAll("[data-evo-period]").forEach(b=>b.onclick=()=>{fePeriodStorage.setItem("fitevolution-evo-period",b.dataset.evoPeriod);render();});}
 
 // v5.12.1: fechas de sesiones antiguas (es-DO) y nuevas (ISO).
 // Preferimos completedAt, guardado en ISO por el entrenador guiado.
@@ -248,7 +253,7 @@ function feSessionTime(record){
 }
 function feSessionDay(record){const t=feSessionTime(record);if(!Number.isFinite(t))return '';const d=new Date(t);return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
 function feDashboardInsights(){
- const period=Number(sessionStorage.getItem('fitevolution-evo-period')||0);
+ const period=Number(fePeriodStorage.getItem('fitevolution-evo-period')||0);
  const cutoff=period?Date.now()-period*86400000:0;
  const sessions=state.done.filter(x=>x&&Number.isFinite(feSessionTime(x))).map(x=>({...x,feTime:feSessionTime(x),feDay:feSessionDay(x)})).sort((a,b)=>a.feTime-b.feTime);
  const current=sessions.filter(x=>!cutoff||x.feTime>=cutoff);
@@ -470,7 +475,7 @@ function photoDB(){return new Promise((resolve,reject)=>{let req=indexedDB.open(
 async function savePhoto(){let file=document.getElementById('photo').files[0];if(!file){alert('Selecciona una foto');return}if(!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>4*1024*1024){alert('Usa JPG, PNG o WebP de hasta 4 MB');return}try{let db=await photoDB(),tx=db.transaction('photos','readwrite');tx.objectStore('photos').put({id:Date.now()+'-'+Math.random().toString(36).slice(2),angle:document.getElementById('photoAngle').value,date:new Date().toLocaleDateString('es-DO'),file});tx.oncomplete=()=>{db.close();listPhotos()};tx.onerror=()=>{db.close();alert('No se pudo guardar la foto')}}catch{alert('Este navegador no permite guardar fotos privadas')}}
 async function listPhotos(){let box=document.getElementById('photoList');if(!box)return;try{let db=await photoDB(),tx=db.transaction('photos','readonly'),req=tx.objectStore('photos').getAll();req.onsuccess=()=>{db.close();let items=req.result.sort((a,b)=>b.id.localeCompare(a.id));if(!document.getElementById('photoList'))return;box.textContent='';if(!items.length){box.textContent='Todavía no hay fotos guardadas';return}for(let item of items){let wrap=document.createElement('div');wrap.className='photoentry';let img=document.createElement('img');img.alt='Foto privada '+item.angle;img.src=URL.createObjectURL(item.file);img.onload=()=>URL.revokeObjectURL(img.src);let label=document.createElement('span');label.textContent=item.angle+' · '+item.date;let del=document.createElement('button');del.textContent='Eliminar';del.className='secondary';del.onclick=async()=>{if(!confirm('¿Eliminar esta fotografía del dispositivo?'))return;let d=await photoDB(),t=d.transaction('photos','readwrite');t.objectStore('photos').delete(item.id);t.oncomplete=()=>{d.close();listPhotos()}};wrap.append(img,label,del);box.append(wrap)}};req.onerror=()=>{db.close();box.textContent='No se pudieron leer las fotos'}}catch{box.textContent='Almacenamiento de fotos no disponible'}}
 
-render();if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
+try{render()}catch(err){console.error('FitEvolution inicio:',err);content.innerHTML='<div class="card"><h2>No se pudo mostrar el inicio</h2><p>Tu historial sigue almacenado en este navegador. No borres los datos.</p><p class="muted">Error: '+esc(err.message)+'</p><button id="retry-app">Reintentar</button></div>';document.getElementById('retry-app').onclick=()=>location.reload()}if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
 </script>
 <script>
 /* FitEvolution v4 — evaluación inicial complementaria. Cargar DESPUÉS del script principal. */
@@ -669,6 +674,6 @@ render();if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.j
  if(tab==='Retos')content.insertAdjacentHTML('beforeend',missions());
  if(session&&session.i>=exercises(routines.find(x=>x.id===selected)).length){const finish=document.getElementById('finish');if(finish)finish.insertAdjacentHTML('beforebegin','<div class="fe13-panel"><h3>Vuelta a la calma · 2–3 minutos</h3><p>Camina despacio, recupera tu respiración y realiza movilidad suave sin dolor. Descansa si lo necesitas.</p><p class="fe13-note">Al guardar, evalúa también el esfuerzo de tu sesión. No necesitas realizar estiramientos intensos.</p></div>')}
  };
- render();
+ try{render()}catch(err){console.error('FitEvolution mejoras:',err);document.getElementById('content').insertAdjacentHTML('afterbegin','<div class="card"><p>Algunas mejoras no pudieron mostrarse. Tus datos siguen guardados.</p></div>')}
 })();
 </script></body></html>
