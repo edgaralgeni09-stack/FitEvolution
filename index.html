@@ -1,6 +1,6 @@
 <!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#071326"><link rel="manifest" href="./manifest.webmanifest"><title>FitEvolution v4</title><style>
 :root{font-family:system-ui,-apple-system,Arial,sans-serif;background:#071326;color:#eaf4ff}*{box-sizing:border-box}body{margin:0 auto;max-width:680px;padding:20px 16px 105px}header{display:flex;justify-content:space-between;align-items:center;gap:12px}h1{font-size:26px;color:#55d7ff;margin:8px 0}h2{font-size:21px}h3{font-size:18px}.muted,small{color:#a9bfd2}.card{background:#10243e;border:1px solid #2b4d68;border-radius:18px;padding:18px;margin:14px 0}.pill{display:inline-block;background:#19415b;padding:8px 12px;border-radius:25px;white-space:nowrap}.accent{color:#55d7ff}.good{color:#65e2ad}.warning{color:#ffd18c}button,select,input{font:inherit;border-radius:11px;border:0;padding:12px;color:white}button{background:#167fc8;cursor:pointer;min-height:44px}button:disabled{opacity:.45;cursor:not-allowed}button.secondary{background:#2b506d}button.goodbtn{background:#087f70}button.ghost{background:transparent;border:1px solid #3e6582}select,input{background:#1b3b56;border:1px solid #365a78;width:100%;margin:7px 0 14px}label{display:block;font-size:14px;color:#c9dfef;margin-top:8px}.nav{position:fixed;bottom:0;left:0;right:0;background:#08172b;border-top:1px solid #31506a;display:flex;justify-content:center;z-index:10}.nav button{background:transparent;flex:1;max-width:136px;padding:15px 1px;font-size:12px;border-radius:0}.nav button.active{color:#64dcff;border-top:3px solid #64dcff}.progress{height:10px;background:#29435e;border-radius:12px;overflow:hidden}.bar{height:100%;background:#34d399;transition:width .2s}.controls{display:flex;gap:8px;align-items:center}.controls>*{flex:1;min-width:0}.counter{text-align:center;color:#55d7ff;font-weight:800;font-size:30px;flex:0 0 58px}.divider{border-top:1px solid #31506a;margin:15px 0}.exercise{padding:12px 0;border-bottom:1px solid #31506a}.demo{background:#091b30;border:1px solid #28465f;border-radius:14px;padding:8px;text-align:center;margin:16px 0}.demo svg{width:100%;height:190px;max-width:320px}.figure{transform-origin:50% 70%;animation:move 2.8s ease-in-out infinite alternate}.figure-arm{transform-origin:115px 86px;animation:arm 2.8s ease-in-out infinite alternate}.figure-leg{transform-origin:114px 112px;animation:leg 2.8s ease-in-out infinite alternate}@keyframes move{from{transform:translateY(-7px)}to{transform:translateY(14px)}}@keyframes arm{from{transform:rotate(-25deg)}to{transform:rotate(35deg)}}@keyframes leg{from{transform:rotate(-14deg)}to{transform:rotate(20deg)}}@media(prefers-reduced-motion:reduce){.figure,.figure-arm,.figure-leg{animation:none}}.chip{font-size:12px;color:#95c9de}.row{display:flex;justify-content:space-between;align-items:center;gap:12px}.row>*{min-width:0}.tiny{font-size:12px}.tag{border:1px solid #3a5b76;padding:5px 9px;border-radius:20px;font-size:12px}.sr{position:absolute;left:-10000px}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #67e8f9}
-.checkline{display:flex;align-items:center;gap:9px;padding:5px}.checkline input{width:auto;margin:0}.photoentry{display:flex;align-items:center;gap:9px;margin:10px 0;flex-wrap:wrap}.photoentry img{width:78px;height:96px;object-fit:cover;border-radius:9px}.photoentry span{flex:1}textarea{background:#1b3b56;border:1px solid #365a78;border-radius:10px;color:white;width:100%;padding:10px;font:inherit}.nav{overflow-x:auto}.nav button{min-width:64px;font-size:12px}</style></head><body><header><div><small>ENTRENA · EVOLUCIONA · SUPÉRATE</small><h1>⚡ FitEvolution <span class="tiny">v4</span></h1></div><span class="pill" id="level">Nivel 1</span></header><main id="content"></main><nav class="nav" id="nav" aria-label="Navegación principal"></nav><script>
+.checkline{display:flex;align-items:center;gap:9px;padding:5px}.checkline input{width:auto;margin:0}.photoentry{display:flex;align-items:center;gap:9px;margin:10px 0;flex-wrap:wrap}.photoentry img{width:78px;height:96px;object-fit:cover;border-radius:9px}.photoentry span{flex:1}textarea{background:#1b3b56;border:1px solid #365a78;border-radius:10px;color:white;width:100%;padding:10px;font:inherit}.nav{overflow-x:auto}.nav button{min-width:64px;font-size:12px}</style></head><body><header><div><small>ENTRENA · EVOLUCIONA · SUPÉRATE</small><h1>⚡ FitEvolution <span class="tiny">v4.1</span></h1></div><span class="pill" id="level">Nivel 1</span></header><main id="content"></main><nav class="nav" id="nav" aria-label="Navegación principal"></nav><script>
 const routines=[{id:'casa1',name:'Cuerpo completo',place:'Casa',minutes:20,ex:[['Sentadillas', '3 × 12','Mantén la espalda neutra y baja controladamente.'],['Flexiones apoyadas','3 × 8','Apoya las rodillas si lo necesitas.'],['Puente de glúteos','3 × 12','Eleva la cadera sin arquear la espalda.'],['Plancha','3 × 20 s','Mantén abdomen firme y respira.']]},{id:'casa2',name:'Movilidad y energía',place:'Casa',minutes:15,ex:[['Marcha en el sitio','3 × 60 s','Mantén un ritmo cómodo.'],['Sentarse y levantarse','3 × 10','Usa una silla estable.'],['Elevación de talones','3 × 15','Sujétate si necesitas equilibrio.']]},{id:'gym1',name:'Fuerza inicial',place:'Gimnasio',minutes:35,ex:[['Prensa de piernas','3 × 10','Ajusta el asiento y evita bloquear rodillas.'],['Jalón al pecho','3 × 10','Tira hacia la parte alta del pecho.'],['Press de pecho en máquina','3 × 10','Usa una carga controlable.']]},{id:'gym2',name:'Tren superior',place:'Gimnasio',minutes:30,ex:[['Remo sentado','3 × 12','Mantén el tronco estable.'],['Press de hombros en máquina','3 × 10','Evita arquear la espalda.'],['Curl con mancuernas','3 × 12','Evita balancear el cuerpo.']]}];
 const KEY='fitevolution-v1',BACKUP_KEY='fitevolution-v3-backup';
 const defaults={xp:0,done:[],goal:'Mejorar condición física',experience:'Principiante',preferredPlace:'Casa',availableMinutes:30};
@@ -32,4 +32,143 @@ async function savePhoto(){let file=document.getElementById('photo').files[0];if
 async function listPhotos(){let box=document.getElementById('photoList');if(!box)return;try{let db=await photoDB(),tx=db.transaction('photos','readonly'),req=tx.objectStore('photos').getAll();req.onsuccess=()=>{db.close();let items=req.result.sort((a,b)=>b.id.localeCompare(a.id));if(!document.getElementById('photoList'))return;box.textContent='';if(!items.length){box.textContent='Todavía no hay fotos guardadas';return}for(let item of items){let wrap=document.createElement('div');wrap.className='photoentry';let img=document.createElement('img');img.alt='Foto privada '+item.angle;img.src=URL.createObjectURL(item.file);img.onload=()=>URL.revokeObjectURL(img.src);let label=document.createElement('span');label.textContent=item.angle+' · '+item.date;let del=document.createElement('button');del.textContent='Eliminar';del.className='secondary';del.onclick=async()=>{if(!confirm('¿Eliminar esta fotografía del dispositivo?'))return;let d=await photoDB(),t=d.transaction('photos','readwrite');t.objectStore('photos').delete(item.id);t.oncomplete=()=>{d.close();listPhotos()}};wrap.append(img,label,del);box.append(wrap)}};req.onerror=()=>{db.close();box.textContent='No se pudieron leer las fotos'}}catch{box.textContent='Almacenamiento de fotos no disponible'}}
 
 render();if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+<script>
+/* FitEvolution v4 — evaluación inicial complementaria. Cargar DESPUÉS del script principal. */
+(() => {
+  'use strict';
+  const goals = [
+    ['Perder grasa corporal','Fuerza y actividad cardiovascular progresiva.'],
+    ['Ganar masa muscular','Fuerza con progresión gradual y recuperación.'],
+    ['Perder grasa y ganar músculo','Fuerza y actividad cardiovascular, con recuperación.'],
+    ['Mejorar mi condición física','Resistencia, fuerza y movilidad equilibradas.']
+  ];
+  const kgToLb = kg => kg * 2.2046226218;
+  const format = n => (Math.round(n * 10) / 10).toLocaleString('es-DO');
+  const originalExtras = profileExtras;
+  const originalBind = bindProfileExtras;
+  const originalPlan = planView;
+  const originalRecommended = chooseRecommended;
+  const originalRender = render;
+  const originalNavigate = navigate;
+
+  profileExtras = function () {
+    let html = originalExtras();
+    html = html.replace('<label for="mass">Peso corporal (kg)</label>',
+      '<label for="massUnit">Unidad de peso</label><select id="massUnit"><option value="lb">Libras (lb)</option><option value="kg">Kilogramos (kg)</option></select><label for="mass">Peso corporal</label>');
+    html = html.replace('<button id="saveBaseline">',
+      '<div id="weightAssessment" class="card" aria-live="polite"></div><button id="saveBaseline">');
+    const selected = goals.some(g => g[0] === state.goal) ? state.goal : 'Mejorar mi condición física';
+    const objective = `<div class="card"><h3>¿Qué quieres lograr?</h3><p class="muted">Selecciona un objetivo principal. Puedes cambiarlo después.</p>` +
+      goals.map(([name,description]) => `<label class="checkline"><input type="radio" name="mainGoal" value="${name}" ${selected===name?'checked':''}><span><strong>${name}</strong><br><small>${description}</small></span></label>`).join('') +
+      '<p class="tiny muted">El objetivo orienta las recomendaciones; no es un diagnóstico.</p></div>';
+    return objective + html;
+  };
+
+  bindProfileExtras = function () {
+    originalBind();
+    const mass = document.getElementById('mass');
+    const height = document.getElementById('height');
+    const unit = document.getElementById('massUnit');
+    const assessment = document.getElementById('weightAssessment');
+    if (!mass || !height || !unit || !assessment) return;
+    const b = state.baseline || {};
+    unit.value = b.massUnit === 'kg' ? 'kg' : 'lb';
+    mass.value = Number.isFinite(Number(b.mass)) && b.mass !== undefined && b.mass !== ''
+      ? (unit.value === 'lb' ? (Math.round(kgToLb(Number(b.mass))*10)/10) : b.mass) : '';
+    mass.max = '770';
+    mass.placeholder = unit.value === 'lb' ? 'Ej. 215' : 'Ej. 97.5';
+    const updateAssessment = () => {
+      const h = Number(height.value), raw = Number(mass.value), kg = unit.value === 'lb' ? raw / 2.2046226218 : raw;
+      if (!height.value || !mass.value || !Number.isFinite(h) || !Number.isFinite(kg) || h < 80 || h > 250 || kg < 20 || kg > 350) {
+        assessment.innerHTML = '<h3>Evaluación orientativa</h3><p class="muted">Introduce una estatura y un peso válidos para ver la referencia.</p>';
+        return;
+      }
+      const meters = h/100, bmi = kg/(meters*meters), low = 18.5*meters*meters, high = 24.9*meters*meters;
+      const unitLabel = unit.value === 'lb' ? 'lb' : 'kg';
+      const convert = x => unit.value === 'lb' ? kgToLb(x) : x;
+      assessment.innerHTML = `<h3>Evaluación orientativa</h3><p>IMC estimado: <strong>${format(bmi)}</strong></p><p>Rango de referencia por IMC adulto: <strong>${format(convert(low))}–${format(convert(high))} ${unitLabel}</strong></p><p class="tiny muted">No es un peso ideal personal ni una meta obligatoria. El IMC no diferencia músculo de grasa y este cálculo no debe usarse como evaluación para menores de 20 años, embarazo u otras circunstancias especiales.</p>`;
+    };
+    // El cambio de unidad necesita conocer la unidad anterior, no la nueva.
+    let previousUnit = unit.value;
+    unit.onchange = () => {
+      if (mass.value) {
+        const n = Number(mass.value);
+        mass.value = previousUnit === 'kg' ? String(Math.round(kgToLb(n)*10)/10) : String(Math.round((n/2.2046226218)*10)/10);
+      }
+      previousUnit = unit.value;
+      mass.placeholder = unit.value === 'lb' ? 'Ej. 215' : 'Ej. 97.5';
+      updateAssessment();
+    };
+    mass.oninput = updateAssessment;
+    height.oninput = updateAssessment;
+    updateAssessment();
+
+    document.querySelectorAll('input[name="mainGoal"]').forEach(radio => {
+      radio.onchange = () => {
+        if (!radio.checked) return;
+        state.goal = radio.value;
+        if (!persist()) alert('No se pudo guardar el objetivo');
+        const legacy = document.getElementById('goal');
+        if (legacy) {
+          const exists = [...legacy.options].some(o => o.value === radio.value);
+          if (!exists) legacy.add(new Option(radio.value, radio.value));
+          legacy.value = radio.value;
+        }
+      };
+    });
+    const legacyGoal = document.getElementById('goal');
+    if (legacyGoal && ![...legacyGoal.options].some(o => o.value === state.goal)) {
+      legacyGoal.add(new Option(state.goal, state.goal)); legacyGoal.value = state.goal;
+    }
+    const save = document.getElementById('saveBaseline');
+    save.onclick = () => {
+      const h = height.value ? Number(height.value) : null;
+      const raw = mass.value ? Number(mass.value) : null;
+      const kg = raw === null ? null : (unit.value === 'lb' ? raw/2.2046226218 : raw);
+      const waistField = document.getElementById('waist');
+      const waist = waistField.value ? Number(waistField.value) : null;
+      if ((h !== null && (!Number.isFinite(h) || h<80 || h>250)) ||
+          (kg !== null && (!Number.isFinite(kg) || kg<20 || kg>350)) ||
+          (waist !== null && (!Number.isFinite(waist) || waist<30 || waist>250))) {
+        alert('Revisa estatura, peso y cintura.'); return;
+      }
+      const previous = state.baseline;
+      const next = {massUnit:unit.value, notes:document.getElementById('notes').value.slice(0,500),
+        limitations:document.getElementById('limitations').value.slice(0,500)};
+      if (h !== null) next.height = h;
+      if (kg !== null) next.mass = Math.round(kg*1000)/1000; // Se guarda en kg, como en v4.
+      if (waist !== null) next.waist = waist;
+      state.baseline = next;
+      if (!persist()) {state.baseline=previous;alert('No se pudo guardar');return;}
+      alert('Punto de partida guardado');
+      updateAssessment();
+    };
+  };
+
+  chooseRecommended = function () {
+    const p = state.preferredPlace || 'Casa';
+    const mins = Number(state.availableMinutes) || 30;
+    const eligible = routines.filter(r => r.place === p && r.minutes <= mins);
+    const pool = eligible.length ? eligible : routines.filter(r => r.place === p);
+    if (!pool.length) return originalRecommended();
+    const g = state.goal || '';
+    const strength = /músculo|fuerza/i.test(g);
+    const cardio = /grasa|condición|resistencia/i.test(g);
+    const score = r => (strength && /Fuerza|Tren superior|Cuerpo completo/i.test(r.name) ? 4 : 0)
+      + (cardio && /Movilidad|Cuerpo completo/i.test(r.name) ? 4 : 0)
+      - Math.abs(mins-r.minutes)/100;
+    return [...pool].sort((a,b)=>score(b)-score(a))[0];
+  };
+  planView = function () {
+    const base = originalPlan();
+    const found = goals.find(g => g[0] === state.goal);
+    const detail = found ? `<div class="card"><h3>Enfoque según tu objetivo</h3><p>${found[1]}</p><p class="tiny muted">Las rutinas existentes son limitadas. La selección sigue reglas locales; no sustituye una valoración profesional.</p></div>` : '';
+    return detail + base;
+  };
+  render = function () { originalRender(); };
+  navigate = function (next) { originalNavigate(next); };
+  render();
+})();
+
 </script></body></html>
